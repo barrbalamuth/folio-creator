@@ -44,6 +44,10 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
   ];
   const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
   const cover = c => 'images/' + c.art + '.webp';
+  const sources = [
+    ['Linktree', 'linktr.ee/'], ['Beacons', 'beacons.ai/'], ['Stan', 'stan.store/'],
+    ['Bio Sites', 'bio.site/'], ['bio.link', 'bio.link/'], ['Any website', 'https://']
+  ];
   const middle = Math.floor(creators.length / 2);
   const cards = creators.map((c, i) => `
     <div class="creator-slot" style="--distance:${Math.abs(i - middle)}"><div class="creator-arc">
@@ -51,6 +55,7 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
               aria-label="Try ${c.name}’s example">
         <img src="${cover(c)}" fetchpriority="${i === middle ? 'high' : 'auto'}" alt="" draggable="false">
         <span class="creator-name">${c.name}</span>
+        <span class="creator-handle">@${c.handle || c.profile?.handle || ''}</span>
         <span aria-hidden="true" class="creator-socials">${c.platforms.map(p => icons[p]).join('')}</span>
         <span class="creator-open">${arrow}</span>
       </button>
@@ -59,7 +64,7 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
   root.innerHTML = `
     <div class="landing">
       <header class="mast">
-        <div class="wordmark">${logo}Folio</div>
+        <div class="wordmark">Folio</div>
         <nav aria-label="Get started">
           <button type="button" id="how" aria-controls="tour">How it works</button>
           <button type="button" id="ex">Try an example ${arrow}</button>
@@ -67,8 +72,8 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
       </header>
       <main>
         <section class="intro" aria-labelledby="headline">
-          <h1 id="headline">Your link in bio,<br>made for <em>AI search.</em></h1>
-          <p class="summary">Import your links and see how ChatGPT, Claude and Gemini might describe you.</p>
+          <h1 id="headline">When brands ask AI for a creator,<br>be the answer.</h1>
+          <p class="summary">Brands now ask ChatGPT, Claude and Gemini who to hire for their next campaign. Folio turns your link in bio into a page AI can read, so you come up for your niche and win more paid work.</p>
           <form id="impf" class="import-link" novalidate>
             <span class="chain" aria-hidden="true">${icons.link}</span>
             <input type="text" inputmode="url" enterkeyhint="go" id="impu" placeholder="Paste your link in bio"
@@ -77,6 +82,10 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
             <button type="submit" class="primary">Import ${arrow}</button>
           </form>
           <p class="err" id="err" role="alert" hidden></p>
+          <div class="sources" aria-label="Pages you can import">
+            <span>Imports from</span>
+            ${sources.map(([name, prefix]) => `<button type="button" data-prefix="${prefix}">${name}</button>`).join('')}
+          </div>
           <p class="start">No link yet? <button type="button" id="blank">Start from scratch</button></p>
         </section>
         <section class="showcase" aria-label="Try a creator example">
@@ -86,6 +95,14 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
             <span>Explore examples</span>
             <button type="button" aria-label="Next example">${arrow}</button>
           </div>
+        </section>
+        <section class="why" aria-labelledby="why-title">
+          <h2 id="why-title">AI is the new talent scout</h2>
+          <ol>
+            <li><b>Brands search with AI now.</b> A marketer types “best trail running creators in Europe” and reaches out to the names that come back.</li>
+            <li><b>Most link-in-bio pages say almost nothing.</b> AI sees a name and a stack of buttons, not your niche, your audience or the brands you’ve worked with.</li>
+            <li><b>Folio fills in the gaps.</b> Say what you make, who it’s for and what you’ve done, in words AI can quote. Then check what it says about you.</li>
+          </ol>
         </section>
       </main>
     </div>`;
@@ -99,6 +116,15 @@ function mountLanding(root, { logo, icons, example, onImport, onBlank, onExample
     tour.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
   find('#blank').onclick = onBlank;
+  find('.sources').onclick = event => {
+    const chip = event.target.closest('[data-prefix]');
+    if (!chip) return;
+    input.value = chip.dataset.prefix;
+    input.removeAttribute('aria-invalid');
+    error.hidden = true;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  };
   find('#ex').onclick = () => onImport(null);
   input.oninput = () => {
     input.removeAttribute('aria-invalid');

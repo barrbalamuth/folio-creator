@@ -343,3 +343,107 @@
   .import-link .primary { padding-inline: 12px; gap: 4px }
   .chain svg { width: 17px }
 }
+
+/* Quieter, more editorial pass: ink instead of electric blue, flat cover row,
+   squarer controls, captions instead of script overlays. */
+.landing { --blue: #131314; --muted: #66666a; }
+.wordmark { font-size: 27px; letter-spacing: -.05em; }
+.intro h1 { font-weight: 400; letter-spacing: -.055em; }
+.summary { max-width: 30em; color: var(--muted); }
+.import-link {
+  border-radius: 14px;
+  border-color: #d6d6d2;
+  box-shadow: none;
+  padding: 6px 6px 6px 20px;
+  max-width: 580px;
+}
+.import-link:focus-within { border-color: #131314; box-shadow: 0 0 0 3px #13131410; }
+.import-link:focus-within .chain { color: #131314; transform: none; }
+.landing .primary { border-radius: 9px; box-shadow: none; font-weight: 400; }
+.landing .primary:hover { background: #000; }
+.mast #ex { border-radius: 9px; }
+.start { margin-top: 2px; }
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  max-width: 580px;
+  margin: 14px auto 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+.sources span { margin-right: 4px; }
+.landing .sources button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid #e3e3df;
+  border-radius: 7px;
+  background: #fafaf8;
+  color: #2a2a2c;
+  letter-spacing: inherit;
+  transition: border-color .2s, background .2s;
+}
+.landing .sources button:hover, .landing .sources button:focus-visible { border-color: #131314; background: #fff; }
+.start { order: 3; }
+
+/* Flat row of covers: no fan, no tilt. */
+.creator-arc { transform: none; }
+.landing .creator {
+  border-radius: 10px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 9% 9%;
+  gap: 2px;
+  text-shadow: none;
+}
+.creator::after { background: linear-gradient(0deg, #000a, #0003 32%, transparent 55%); }
+.creator-name,
+[data-art=poppy] .creator-name, [data-art=pasta] .creator-name, [data-art=style] .creator-name {
+  font: 500 calc(var(--width) * .085)/1.1 var(--f);
+  letter-spacing: -.03em;
+}
+.creator-handle { font-size: calc(var(--width) * .06); opacity: .8; letter-spacing: -.01em; margin-bottom: 8px; }
+.creator-socials { gap: calc(var(--width) * .045); opacity: .9; }
+.creator-socials svg { width: calc(var(--width) * .075); }
+@media (hover: hover) {
+  .creator:hover { transform: translateY(-6px); box-shadow: 0 10px 24px #0000001a; }
+  .creator:hover img { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes spread-flat { from { opacity: 0; translate: 0 24px } to { opacity: 1; translate: 0 0 } }
+  .creator-arc { animation-name: spread-flat; }
+  .sources { animation: arrive .6s var(--ease) .16s backwards; }
+}
+@media (max-width: 700px) {
+  .sources { font-size: 12.5px; gap: 5px; margin-top: 12px; }
+  .sources span { flex-basis: 100%; margin: 0 0 2px; text-align: center; }
+  .landing .sources button { min-height: 32px; padding: 0 9px; }
+}
+.intro h1 { font-size: clamp(54px, min(6.1vw, 9svh), 102px); }
+.intro { margin-top: clamp(14px, 8svh - 50px, 90px); }
+.showcase { margin-top: clamp(22px, 6svh - 30px, 56px); }
+@media (max-width: 700px) {
+  .intro h1 { font-size: min(10.2vw, 60px); text-wrap: balance; }
+}
+.intro h1 { font-size: clamp(46px, min(5.2vw, 8svh), 88px); text-wrap: balance; }
+.summary { max-width: 32em; }
+.why {
+  max-width: 1180px;
+  margin: clamp(48px, 8vw, 110px) auto clamp(56px, 8vw, 120px);
+  padding: 0 clamp(24px, 4vw, 78px);
+}
+.why h2 { font-size: clamp(28px, 3vw, 42px); font-weight: 400; letter-spacing: -.04em; margin-bottom: 28px; }
+.why ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid #e3e3df; }
+.why li { padding: 22px 28px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); counter-increment: why; }
+.why li::before { content: '0' counter(why); display: block; font-size: 13px; color: #9a9a96; margin-bottom: 14px; letter-spacing: .02em; }
+.why b { display: block; color: #131314; font-weight: 500; font-size: 18px; letter-spacing: -.02em; margin-bottom: 6px; }
+@media (max-width: 800px) {
+  .why ol { grid-template-columns: 1fr; }
+  .why li { padding: 20px 0; border-bottom: 1px solid #ececea; }
+}
+@media (max-width: 700px) {
+  .intro h1 { font-size: min(9vw, 52px); }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.env
+.env.*
+.DS_Store
+coverage/
+*.log
+fonts/diatype-*.woff2
+*.otf
+*.pem
+*.key

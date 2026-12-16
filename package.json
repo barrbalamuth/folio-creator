@@ -1,0 +1,24 @@
+{
+  "name": "folio-creator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design a link-in-bio page, preview AI summaries, and answer visitor questions.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@simplewebauthn/server": "13.3.3",
+    "@vercel/blob": "2.9.0",
+    "cheerio": "1.0.0",
+    "ipaddr.js": "2.2.0"
+  },
+  "overrides": {
+    "zod": "4.6.7",
+    "css-what": "8.1.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

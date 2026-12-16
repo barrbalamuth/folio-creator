@@ -1,0 +1,71 @@
+
+.landing .mast [data-do]{color:#555660}
+.landing .mast [data-do]:hover{color:var(--blue)}
+.story{--title:clamp(48px,4.8vw,80px);margin:clamp(60px,7vw,125px) auto 0;max-width:1410px;padding-inline:6%;overflow:clip}
+.story .chapter{display:grid;grid-template-columns:42% 49%;gap:9%;align-items:center;margin:0 auto clamp(105px,12vw,206px)}
+.story .kicker{color:var(--blue);font-size:15px;letter-spacing:-.016em;font-weight:500;margin-bottom:22px}
+.story .explain h2,.story .answers h2,.story .last-call h2{font-size:var(--title)}
+.story .palette{margin-top:30px;max-width:408px}
+.story .inline-next,.landing .from-blank{display:inline-flex;align-items:center;gap:12px;font-size:16px;color:var(--blue);min-height:44px;margin-top:18px;font-weight:500}
+.demo-art,.fan-art{position:relative;isolation:isolate}
+.demo-art:before,.fan-art:before{content:'';position:absolute;inset:9% -5% -6%;background:#f1f3ff;border-radius:8%;z-index:-1}
+.demo-art .page-frame{border-radius:2vw}
+.demo-art .page-column:first-child{transform:rotate(-5deg) scale(.88) translateY(4%)}
+.demo-art .page-column:last-child{transform:rotate(5deg) scale(.94)}
+.demo-art .page-label{display:none}
+.story .insight-demo{grid-template-columns:50% 42%;gap:8%}
+.insight-demo .explain{order:2}
+.story .model-box{container-type:inline-size}
+.story .model-copy{min-height:5.4em}
+.story .checklist,.story .citations{display:none}
+.story .conversation{padding-bottom:18px}
+.fan-art{display:flex;align-items:center;justify-content:center;padding-right:12%}
+.fan-art:before{background:#fff1e4;inset:8% -5% 0}
+.fan-card{position:relative;width:62%;transform:rotate(-8deg);border-radius:8%;overflow:hidden;box-shadow:var(--lift)}
+.fan-card img{width:100%;display:block}
+.fan-card span{position:absolute;bottom:8%;left:9%;font-size:clamp(24px,3vw,60px);letter-spacing:-.06em;font-weight:500;color:#fff}
+.fan-answer{position:absolute;box-shadow:var(--lift);background:#fff;border-radius:22px;padding:5%;right:0;top:36%;font-size:clamp(16px,1.4vw,20px);transform:rotate(5deg)}
+.fan-answer p{background:#edf1ff;color:#213890;border-radius:20px 20px 4px;padding:10px 16px;margin-bottom:17px}
+.fan-answer div{display:flex;gap:8px;align-items:center;font-weight:500}
+.fan-answer svg{color:var(--blue)}
+.fan-answer small{color:var(--muted);margin-left:28px}
+.answers{display:grid;grid-template-columns:43% 53%;justify-content:space-between}
+.answers summary{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em}
+.answers details{border-bottom:1px solid var(--line)}
+.answers details[open] svg{transform:rotate(45deg)}
+.answers details p{font-size:17px;color:var(--muted);padding-bottom:22px}
+.last-call{text-align:center;margin:clamp(80px,12vw,188px) auto}
+.last-call .import-link{margin-top:34px}
+.story footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-block:32px}
+.story footer button{display:flex;align-items:center;gap:8px}
+@media(max-width:900px){
+ .story{padding-inline:7%;--title:clamp(48px,6.5vw,64px)}
+ .story .chapter,.answers{display:flex;flex-direction:column;gap:38px;max-width:565px;align-items:stretch}
+ .answers{margin:auto}
+ .story .explain{order:0;text-align:center}
+ .story .palette{margin-inline:auto}
+ .demo-art .page-frame{border-radius:26px}
+ .story .model-copy{min-height:0}
+ .story .insight-demo{margin-bottom:92px}
+}
+@media(max-width:700px){
+ .landing .mast nav{gap:12px;font-size:13px}
+ .landing #how{font-size:0;display:grid;place-items:center;width:29px}
+ .landing #how::before{content:'?';font-size:15px;line-height:24px;width:24px;height:24px;border:1px solid #c9cbd2;border-radius:50%}
+ .story{padding-inline:5%;--title:clamp(39px,10vw,60px)}
+ .story .kicker{margin-bottom:14px;font-size:14px}
+ .story .explain p{font-size:17px}
+ .story .chapter{gap:20px}
+ .demo-art:before,.fan-art:before{inset-inline:0}
+ .demo-art .page-frame{border-radius:5vw}
+ .story .model-tabs button{font-size:13px}
+ .fan-answer{font-size:14px;padding:14px;border-radius:16px}
+ .answers{gap:12px}
+ .story .last-call h2{font-size:11vw}
+ .story .last-call form{margin-top:26px}
+ .story footer{padding-block:20px}
+}
+@media(max-width:370px){.landing .mast nav{gap:8px}.landing #how{width:24px}}
+
+
+#tour{outline:none;scroll-margin-top:clamp(36px,9vh,100px)}

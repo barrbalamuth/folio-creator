@@ -348,6 +348,7 @@ function editorFields(){
   if(activeTab==='profile')return `<h2>Your profile</h2>${field('Name','page.name',p.name)}${field('Handle','page.handle',p.handle)}
     <label class="field">Bio<textarea data-field="page.bio" maxlength="900">${esc(p.bio)}</textarea></label>
     ${field('Profile image URL','page.avatar',p.avatar,true)}
+    <label class="field">Gist Creator page (optional)<input type="text" data-field="page.creator" value="${esc(p.creator||'')}" placeholder="your-page-name" inputmode="url" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="64"></label>
     <h3>Social accounts</h3>
     ${p.socials.map((s,i)=>`<div class="social-field">${icon(s.p)}
       <input type="text" data-field="socials.${i}.url" value="${esc(s.url)}" placeholder="https://…" aria-label="${esc(SN[s.p]||s.p)} URL">
@@ -630,13 +631,53 @@ document.addEventListener('submit',e=>{
     e.preventDefault()
     const field=form.querySelector('input'),query=field.value.trim()
     if(!query)return
-    const d=form.closest('dialog')?viewing:draft,reply=askPage(d,query)
+    const d=form.closest('dialog')?viewing:draft
     const paper=form.previousElementSibling
-    paper.querySelector('.answer')?.remove()
-    paper.insertAdjacentHTML('beforeend',`<div class="answer"><strong>${esc(query)}</strong><p>${esc(reply.d||reply.t)}</p>${webURL(reply.u)?`<a href="${esc(webURL(reply.u))}" target="_blank" rel="noopener noreferrer">${esc(reply.t)} ${icon('go')}</a>`:''}</div>`)
-    paper.scrollTop=paper.scrollHeight;field.value=''
+    const show=html=>{paper.querySelector('.answer')?.remove();paper.insertAdjacentHTML('beforeend',`<div class="answer" role="status" aria-live="polite"><strong>${esc(query)}</strong>${html}</div>`);paper.scrollTop=paper.scrollHeight}
+    const local=()=>{const reply=askPage(d,query);show(`<p>${esc(reply.d||reply.t)}</p>${webURL(reply.u)?`<a href="${esc(webURL(reply.u))}" target="_blank" rel="noopener noreferrer">${esc(reply.t)} ${icon('go')}</a>`:''}`)}
+    field.value=''
+    const slug=creatorSlug(d)
+    if(!slug){local();return}
+    show('<p>Asking…</p>')
+    askCreator(slug,query).then(result=>{
+      if(!result?.answered){local();return}
+      const cites=(result.citations||[]).map(c=>({url:webURL(c.source?.url),label:c.source?.label||'Source'})).filter((c,i,all)=>c.url&&all.findIndex(x=>x.url===c.url)===i).slice(0,4)
+      show(`<p>${esc(result.answer)}</p>${cites.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} ${icon('go')}</a>`).join('')}`)
+    }).catch(local)
   }
 })
+// Gist Creator backend: when a page names a Creator slug, the question box asks it
+// through /api/creator (a server-side proxy) and falls back to local link matching.
+const creatorPages=new Map(), creatorRequests=new Map()
+function creatorSlug(d){const s=String(d?.page?.creator||'').trim().toLowerCase();return /^[a-z0-9-]{1,64}$/.test(s)?s:''}
+async function creatorJSON(url,opts={}){
+  const r=await fetch(url,{...opts,credentials:'same-origin',cache:'no-store'})
+  const data=await r.json().catch(()=>null)
+  if(!r.ok||!data)throw Error(data?.error?.message||'Creator backend unavailable')
+  return data
+}
+async function askCreator(slug,question){
+  const base=`/api/creator?slug=${encodeURIComponent(slug)}`
+  let page=creatorPages.get(slug)
+  if(!page){page=await creatorJSON(base);creatorPages.set(slug,page)}
+  if(page.answer_available===false||!page.publication_id||!page.revision_id)throw Error('Answers are off for this Creator page')
+  const key=JSON.stringify([slug,question,page.publication_id,page.revision_id])
+  let saved=creatorRequests.get(key)
+  if(!saved){
+    const token=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('')
+    saved={request_id:crypto.randomUUID(),read_token:token,id:null};creatorRequests.set(key,saved)
+  }
+  const poll=()=>creatorJSON(`${base}&answer=${encodeURIComponent(saved.id)}`,{headers:{'X-Creator-Receipt-Token':saved.read_token}})
+  let receipt
+  try{
+    receipt=saved.id?await poll():await creatorJSON(`${base}&op=answers`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({request_id:saved.request_id,read_token:saved.read_token,question,expected_revision_id:page.revision_id,expected_publication_id:page.publication_id})})
+  }catch(error){creatorPages.delete(slug);throw error}
+  if(receipt.id)saved.id=receipt.id
+  for(let i=0;i<20&&['queued','running'].includes(receipt.status);i++){await new Promise(r=>setTimeout(r,750));receipt=await poll()}
+  if(receipt.status!=='completed')throw Error(receipt.message||'No answer yet')
+  return receipt.result
+}
 render('home')
 fetch('/api/insights').then(r=>r.json()).then(data=>{available=data.providers||[];refreshReport()}).catch(()=>{})
 account?.current().then(result=>{

@@ -30,7 +30,7 @@ createServer(async (req, res) => {
   try {
     if (!['localhost:' + port, '127.0.0.1:' + port].includes(req.headers.host)) return res.status(403).end();
     const url = new URL(req.url, origin);
-    const api = url.pathname.match(/^\/api\/(import|insights|account)$/);
+    const api = url.pathname.match(/^\/api\/(import|insights|account|creator)$/);
     const asset = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     if (!api && !files.test(asset)) return res.status(404).end();
     const path = await realpath(resolve(root, api ? 'api/' + api[1] + '.js' : asset));

@@ -47,3 +47,11 @@ Only a signed-in creator who selects models and confirms sharing can request liv
 ## Credits
 
 [Inter](https://github.com/rsms/inter) and [Instrument Serif](https://github.com/Instrument/instrument-serif) are bundled with their [respective](fonts/inter-OFL.txt) [font licenses](fonts/instrument-serif-OFL.txt). AI platform marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons) with MIT notices embedded in the SVGs.
+
+## Gist Creator backend
+
+`/api/creator` proxies the public routes of the Gist Creator backend server-to-server
+(`GET /api/public/:slug`, `POST /api/public/:slug/answers`, `GET /api/public/:slug/answers/:id`,
+`POST /api/public/:slug/clicks`). Set `CREATOR_API_ORIGIN` to change the backend; it defaults to the
+plg-dev Cloud Run origin. When a page has a "Gist Creator page" slug (Profile tab), its question box
+asks that backend and falls back to local link matching on any error.

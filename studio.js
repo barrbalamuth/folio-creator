@@ -126,13 +126,35 @@ function design(){
       <div class="intro-part">
         <h1>Make it <em>yours.</em></h1>
         <p class="lead">${!draft.original?(p.links.length?`You added ${count(p.links.length,'link')}. Pick a theme to see how they look.`:'Add a name and choose a theme to start your page.'):`${p.source==='example'?'Try this example with':'We brought over'} ${count(p.links.length,'link')} and ${count(p.socials.length,'account')}. ${draft.original.truncated?'We imported the first 80 links.':'Pick a theme to see how they look.'}`}</p>
+        <p class="ai-why"><b>Optimized for AI search.</b> Unlike a plain link in bio, Folio writes your page so ChatGPT, Claude and Gemini can understand it, which helps brands that ask AI who to hire find you.</p>
       </div>
       ${!draft.original?`<div class="manual-fields"><label class="field">Your name<input type="text" id="new-name" maxlength="90" placeholder="Name or creator handle" value="${esc(p.name)}"></label>${action('manual',icon('link')+(p.links.length?' Edit pasted links':' Paste a list of links'),'text-link')}</div>`:''}
       <div class="theme-choice"><h3>Choose your theme</h3>${palette(draft)}</div>
-      <div class="step-cta">${action('ai','Continue '+icon('arrow'))}<span>Next, preview your AI profile</span></div>
+      <div class="step-cta">${action('ai','Continue '+icon('arrow'))}<span>Next, see what AI search says about you</span></div>
     </div>
-    <div class="stage-preview">${compareView(draft,true)}</div>
+    <div class="stage-preview">${compareView(draft,true)}${aiProof(p)}</div>
   </div>`
+}
+// Shows what the theme step is for: the page on one side, the page being cited
+// in an AI answer on the other. Built from the creator's own details.
+function aiProof(p){
+  const name=(p.name||'').trim()||'You'
+  const first=name.split(' ')[0]
+  const bio=(p.bio||'').trim().replace(/\s+/g,' ')
+  const pick=(p.links||[]).find(l=>l.t)?.t
+  const lead=bio?`${esc(name)}: ${esc(bio.length>140?bio.slice(0,137).replace(/\s+\S*$/,'')+'…':bio)}`:`${esc(name)} shares their work and links on one page.`
+  const more=pick?` Their page links to “${esc(pick)}” and how to get in touch.`:''
+  const handle=(p.handle||first).toLowerCase().replace(/[^a-z0-9_.-]/g,'')
+  return `<section class="ai-proof" aria-label="How Folio helps you show up in AI search">
+    <div class="ai-proof-copy"><span class="ai-badge">Optimized for AI search</span>
+      <p>Linktree shows people a list of buttons. Folio also writes your page so ChatGPT, Claude and Gemini can understand it, so when a brand asks AI who to work with, you can be the creator it names.</p></div>
+    <div class="ai-answer" aria-hidden="true">
+      <div class="ai-q"><img src="images/ai/chatgpt.svg" alt="">Which creators should we work with for our next campaign?</div>
+      <p class="ai-a"><b>${lead}</b>${more}</p>
+      <span class="ai-cite">${LOGO}folio · @${esc(handle)}</span>
+    </div>
+    <p class="ai-proof-note">Illustration of how an AI answer can cite your Folio page</p>
+  </section>`
 }
 function aiFields(){
   const {ai:a,page:p}=draft

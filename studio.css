@@ -372,3 +372,24 @@ body:has(dialog[open]){overflow:hidden}
 .model-options input{width:21px;height:21px;accent-color:var(--blue)}
 .model-tabs .live{position:relative}
 .model-tabs .live:after{content:'';position:absolute;right:5px;top:5px;width:7px;height:7px;background:var(--good);border-radius:50%}
+
+/* Theme step: say what Folio adds over a plain link in bio. */
+.new-label small{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:#eef1ff;color:var(--blue);font-size:11px;letter-spacing:0;vertical-align:1px}
+.ai-proof{max-width:718px;margin:26px auto 0;display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.ai-badge{display:inline-block;font-size:12px;font-weight:500;color:var(--blue);margin-bottom:8px}
+.ai-proof-copy p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.ai-answer{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;font-size:13px;line-height:1.5}
+.ai-q{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500;margin-bottom:8px}
+.ai-q img{width:16px;height:16px;flex:none}
+.ai-a{margin:0 0 10px;color:#3c3c3a}
+.ai-a b{font-weight:500;color:var(--ink)}
+.ai-cite{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--well);color:var(--ink)}
+.ai-cite img,.ai-cite svg{width:12px;height:12px}
+.ai-proof-note{grid-column:1/-1;margin:0;font-size:11.5px;color:var(--faint);text-align:right}
+@media (max-width:760px){.ai-proof{grid-template-columns:1fr;margin-top:18px}.ai-proof-note{text-align:left}}
+.ai-why{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:30em;padding-left:12px;border-left:2px solid var(--blue)}
+.ai-why b{color:var(--ink);font-weight:500}
+.ai-proof-copy p{display:none}
+.ai-proof{grid-template-columns:1fr;max-width:520px}
+.ai-proof-copy{display:none}
+@media (max-width:760px){.new-label small{display:none}.ai-why{margin-inline:auto;text-align:left}}

@@ -131,7 +131,7 @@ function pageView(d,{original=false,interactive=false,limit=Infinity}={}) {
 function compareView(d,live=false) {
   const source=d.original
   function pane(old) {
-    const title=old?`<span class="source-label">${icon('link')}${esc(source.source==='example'?'Original':source.source)}</span>`:`<span class="new-label">${LOGO} Your Folio</span>`
+    const title=old?`<span class="source-label">${icon('link')}${esc(source.source==='example'?'Original':source.source)}</span>`:`<span class="new-label">${LOGO} Your Folio <small>Optimized for AI search</small></span>`
     return `<div class="page-column"><div class="page-label">${title}</div>
       <div class="page-frame" data-frame="${old?'original':'new'}">
         ${pageView(d,{original:old,limit:5})}

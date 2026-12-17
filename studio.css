@@ -1,5 +1,5 @@
 
-:root{--blue:#304ffe;--muted:#62646f;--line:#e3e4ea;--ink:#141416;--well:#f5f5f8;--lift:0 2px 6px #1620480b,0 20px 50px -14px #10226427;--ease:cubic-bezier(.2,.75,.22,1)}
+:root{--blue:#d4400a;--tint:#fdeee6;--paper:#fbfaf7;--acc:#d4400a;--bg:#fbfaf7;--muted:#66655f;--line:#e4e2dc;--ink:#141416;--well:#f2f0eb;--lift:0 2px 6px #1620480b,0 20px 50px -14px #10226427;--ease:cubic-bezier(.2,.75,.22,1)}
 body{letter-spacing:-.014em}
 button,select{border:none;background:none;padding:0;color:inherit;letter-spacing:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
@@ -20,12 +20,12 @@ button{transition:color .18s,background .2s,box-shadow .25s,transform .2s var(--
 .action,.outline,.text-link,.subtle,.inline-next,.close-icon,.editor-actions button,.social-field button,.reorder button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;gap:8px;font-size:15px}
 .action,.outline{border-radius:99px;padding-inline:21px;white-space:nowrap}
 .outline,.editor-actions [data-do=undo]{border:1px solid var(--line)}
-.action,.landing button.action{color:white;background:var(--blue);box-shadow:0 3px 8px #2643df23,inset 0 1px 1px #ffffff30;min-height:54px;gap:14px;padding-inline:25px;font-size:17px;font-weight:500}
-.action:hover{background:#1d37d4}
+.action,.landing button.action{color:white;background:var(--blue);box-shadow:0 3px 8px #14141620,inset 0 1px 1px #ffffff30;min-height:54px;gap:14px;padding-inline:25px;font-size:17px;font-weight:500}
+.action:hover{background:#a83207}
 button:disabled:not(.progress button){opacity:.5}
 .subtle{color:var(--muted)}
 .text-link,.inline-next{color:var(--blue);font-weight:500}
-:is(.subtle,.text-link,.inline-next):hover{color:#182eb1}
+:is(.subtle,.text-link,.inline-next):hover{color:#a83207}
 .text-link svg,.subtle svg{width:17px}
 .outline:hover,.close-icon:hover,.editor-actions [data-do=undo]:hover{background:var(--well)}
 .progress{position:absolute;left:50%;transform:translateX(-50%);gap:0!important}
@@ -35,7 +35,7 @@ button:disabled:not(.progress button){opacity:.5}
 .progress svg{width:14px;height:14px;stroke-width:2.2}
 .progress button[aria-current]{color:var(--ink);font-weight:500}
 .progress button[aria-current] span{background:var(--blue);color:#fff;border:none}
-.progress button:enabled span{background:#eef1ff;color:var(--blue);border:none}
+.progress button:enabled span{background:var(--tint);color:var(--blue);border:none}
 .stage-grid{max-width:1390px;width:90%;display:grid;grid-template-columns:40% 53%;gap:7%;margin:clamp(26px,6.5svh,100px) auto 0;align-items:center}
 .left-flow{display:flex;flex-direction:column;align-items:start;gap:clamp(22px,3.7vh,38px);padding:0 0 5% 3%}
 .left-flow>.subtle:first-child{margin-bottom:-12px}
@@ -78,7 +78,7 @@ button:disabled:not(.progress button){opacity:.5}
 .paper .has-art:after{content:"";background:linear-gradient(0deg,#000b, #0005 40%, transparent 80%);z-index:-1}
 .fresh .has-art{border-radius:6cqi;margin:3cqi 3cqi 0;min-height:90cqi;text-align:left;justify-content:flex-start;padding-top:38cqi}
 .fresh .has-art .handles{justify-content:flex-start}
-.portrait,.thumb{display:inline-grid;place-items:center;position:relative;flex:none;overflow:hidden;border-radius:50%;width:42px;aspect-ratio:1;background:#eeeef5;color:var(--muted);font-weight:500}
+.portrait,.thumb{display:inline-grid;place-items:center;position:relative;flex:none;overflow:hidden;border-radius:50%;width:42px;aspect-ratio:1;background:#eceae4;color:var(--muted);font-weight:500}
 .portrait img,.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .paper .portrait{width:27cqi;font-size:10cqi;margin:1cqi auto 3cqi}
 .paper h2{font:500 9cqi/1.04 var(--f);letter-spacing:-.045em;overflow-wrap:anywhere}
@@ -124,15 +124,15 @@ button:disabled:not(.progress button){opacity:.5}
 .report-column{position:sticky;top:6vh;padding-top:66px}
 .ai-fields,.fields{display:grid;gap:22px;width:100%}
 .field{display:grid;gap:8px;width:100%}
-.field input[type=text],.studio textarea,.studio select,.social-field input[type=text]{background:#fafafc;letter-spacing:-.01em;font-weight:400;font-size:16px;box-shadow:none}
+.field input[type=text],.studio textarea,.studio select,.social-field input[type=text]{background:#fbfaf7;letter-spacing:-.01em;font-weight:400;font-size:16px;box-shadow:none}
 .studio textarea{min-height:92px}
-.studio input[type=text]:focus,.studio textarea:focus{border-color:#8293ff;box-shadow:0 0 0 3px #304ffe12;background:#fff}
+.studio input[type=text]:focus,.studio textarea:focus{border-color:#141416;box-shadow:0 0 0 3px #14141612;background:#fff}
 .studio input[aria-invalid=true]{border-color:#c13932}
 .ai-fields>.text-link{justify-self:start;margin:-21px 0 -10px}
 #topics{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .topic{display:flex;align-items:center;gap:5px;padding:0 12px;border:1px solid var(--line);border-radius:50px;min-height:36px;font-size:14px;overflow-wrap:anywhere}
 .topic svg{width:16px}
-.topic[aria-pressed=true]{color:#213dc9;background:#eff2ff;border-color:#c9d2ff}
+.topic[aria-pressed=true]{color:#a83207;background:var(--tint);border-color:#f4c8b3}
 #topic-form{margin-top:12px;display:flex;position:relative}
 #topic-form button{position:absolute;inset:2px 4px 2px auto;width:44px;display:grid;place-items:center;color:var(--blue)}
 #topic-form input{padding-right:48px}
@@ -154,7 +154,7 @@ details[open]>summary:after{transform:rotate(-135deg)!important}
 .conversation{padding:32px 18px 24px;overflow-wrap:anywhere}
 .question{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:16px}
 .question .portrait{width:36px}
-.question>span:last-child{padding:10px 16px;background:#edf1ff;color:#213890;border-radius:18px 18px 4px 18px}
+.question>span:last-child{padding:10px 16px;background:var(--tint);color:var(--ink);border-radius:18px 18px 4px 18px}
 .model-label{display:flex;align-items:center;gap:9px;font-weight:500;margin:28px 0 12px;font-size:17px}
 .model-label small{font-size:13px;font-weight:400;color:var(--muted)}
 .model-copy{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.023em;line-height:1.42;text-wrap:pretty;animation:enter .25s var(--ease)}
@@ -374,7 +374,7 @@ body:has(dialog[open]){overflow:hidden}
 .model-tabs .live:after{content:'';position:absolute;right:5px;top:5px;width:7px;height:7px;background:var(--good);border-radius:50%}
 
 /* Theme step: say what Folio adds over a plain link in bio. */
-.new-label small{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:#eef1ff;color:var(--blue);font-size:11px;letter-spacing:0;vertical-align:1px}
+.new-label small{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--blue);font-size:11px;letter-spacing:0;vertical-align:1px}
 .ai-proof{max-width:718px;margin:26px auto 0;display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
 .ai-badge{display:inline-block;font-size:12px;font-weight:500;color:var(--blue);margin-bottom:8px}
 .ai-proof-copy p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
@@ -393,3 +393,21 @@ body:has(dialog[open]){overflow:hidden}
 .ai-proof{grid-template-columns:1fr;max-width:520px}
 .ai-proof-copy{display:none}
 @media (max-width:760px){.new-label small{display:none}.ai-why{margin-inline:auto;text-align:left}}
+
+/* Brand system: ink on warm paper, one accent, no script type, 10px controls. */
+body{background:var(--paper)}
+.studio h1,.story h2,.sheet h2{font-weight:400;letter-spacing:-.05em}
+:is(.studio h1,.story h2,.sheet h2) em{font:inherit;color:inherit;letter-spacing:inherit}
+.studio{--title:clamp(42px,4vw,64px)}
+.action,.outline{border-radius:10px}
+.action,.landing button.action{background:var(--ink);box-shadow:none;font-weight:400}
+.action:hover{background:#000}
+.progress button[aria-current] span{background:var(--ink)}
+.palette button svg{background:var(--ink)}
+.palette button[aria-pressed=true] span{outline-color:var(--ink)}
+.palette button[aria-pressed=true]{color:var(--ink)}
+.new-label{color:var(--ink)}
+.new-label small{background:var(--tint);color:var(--blue)}
+.ai-why{border-left-color:var(--blue)}
+.ai-answer{border-radius:14px;box-shadow:0 1px 2px #1414160a,0 12px 30px -16px #14141626}
+.progress button[aria-current] span{color:#fff}

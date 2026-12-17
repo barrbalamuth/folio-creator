@@ -198,7 +198,7 @@ function report(d,selected,live={},demo=false){
 function aiSetup(){
   return `<div class="stage-grid ai-stage">
     <div class="left-flow">${backButton()}<div class="intro-part"><h1>How AI <em>sees you.</em></h1>
-      <p class="lead">See what your links say about you. Edit your introduction and topics to shape the summary.</p></div>
+      <p class="lead">This is what AI can say about you today. Add what you make and what you want to be hired for, and watch the answer improve.</p></div>
       ${aiFields()}<div class="step-cta">${action('save',user?'Review changes '+icon('arrow'):'Save my Folio '+icon('arrow'))}
       ${action('guest','Skip to editor','subtle')}</div>
     </div>

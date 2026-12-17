@@ -32,9 +32,9 @@ function addStory(){
   section.insertAdjacentHTML('beforeend',`
     <div class="story" id="tour" tabindex="-1">
       <section class="chapter design-demo">
-        <div class="explain"><div class="kicker">01 / Import & design</div>
-          <h2>Keep your links.<br>Change <em>the look.</em></h2>
-          <p>Bring over your bio, artwork and social accounts from Linktree, Stan or another public page. Try a theme on Mika’s page to see what changes.</p>
+        <div class="explain"><div class="kicker">01 / Import</div>
+          <h2>One paste brings your whole page over.</h2>
+          <p>Your bio, artwork, social accounts and links come across from Linktree, Stan or any public page. Pick a look and it’s yours. Try a theme on Mika’s page.</p>
           ${palette(storyDraft)}
           <button class="inline-next" id="sample-design">Edit this example ${icon('arrow')}</button>
         </div>
@@ -42,24 +42,25 @@ function addStory(){
       </section>
       <section class="chapter insight-demo">
         <div class="explain"><div class="kicker">02 / AI profile</div>
-          <h2>What comes up<br>when people <em>ask?</em></h2>
-          <p>Give AI more than a list of links. Add your introduction, topics and answers to common questions. Folio shows which details are missing and how a summary might read.</p>
+          <h2>See what AI says about you. Then fix it.</h2>
+          <p>Tell Folio what you make, who it’s for and what you want to be hired for. It shows how ChatGPT, Claude, Gemini and Perplexity might describe you, and which details are still missing.</p>
           <button class="inline-next" id="sample-ai">Try the AI profile ${icon('arrow')}</button>
         </div>
         <div id="story-report">${storyReport('chatgpt')}</div>
       </section>
       <section class="chapter ask-demo">
-        <div class="explain"><div class="kicker">03 / Visitor questions</div>
-        <h2>Help fans find<br><em>the right link.</em></h2>
-        <p>Where are the tickets? What’s the latest release? Visitors can ask your page directly. Folio matches their question to your links and the answers you’ve written.</p>
+        <div class="explain"><div class="kicker">03 / Ask bar</div>
+        <h2>Let fans and brands ask your page.</h2>
+        <p>Where are the tickets? Do you take brand work? Visitors type a question and Folio answers from your links and the answers you’ve written.</p>
         <button class="inline-next" id="try-ask">Ask Mika a question ${icon('arrow')}</button></div>
         <div class="fan-art">
           <div class="fan-card">${picture('images/music.webp')}<span>Mika Ito</span></div>
           <div class="fan-answer"><p>Where can I see you live?</p><div>${icon('ask')} Live in Tokyo</div><small>Tour dates and tickets</small></div>
         </div>
       </section>
-      <section class="answers"><h2>Good to <em>know.</em></h2>
+      <section class="answers"><h2>Good to know.</h2>
         <div>${[
+          ['How is this different from Linktree?', 'Linktree gives visitors a list of buttons. Folio keeps your links and adds what AI needs to recommend you: a clear introduction, your topics, and answers to the questions people ask. It also shows how AI might describe you, so you can fix what’s missing.'],
           ['What can I import?', 'Paste the URL of your public link page. Folio looks for your profile photo, bio, social accounts and up to 80 links, including artwork when available. Some services restrict automated access. If that happens, you can paste your links as a list.'],
           ['Will this change my existing page?', 'Your original page stays untouched. The comparison uses a reconstruction of the information that’s publicly available.'],
           ['Are the AI summaries real search results?', 'The examples illustrate how your profile could be summarized. With an account, you can request responses from the available models and review what you’ll share first. Their answers can differ from a public search.'],
@@ -67,11 +68,12 @@ function addStory(){
           ['Can I share my Folio?', 'Download an HTML page with your links, artwork and question box. Images still load from their original sources. Hosted public pages aren’t available yet.']
         ].map(([q,a])=>`<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div>
       </section>
-      <section class="last-call"><h2>Make it <em>yours.</em></h2>
-        <form id="bottom-form" class="import-link"><span class="chain">${icon('link')}</span><input type="text" placeholder="Paste your link in bio" inputmode="url" enterkeyhint="go" aria-label="Public link page" autocapitalize="off" spellcheck="false"><button class="primary">Import ${icon('arrow')}</button></form>
-        <button class="from-blank">Start from scratch</button>
+      <section class="last-call"><h2>Be the creator AI recommends.</h2>
+        <p>Paste your link in bio. It takes about a minute.</p>
+        <form id="bottom-form" class="import-link"><span class="chain">${icon('link')}</span><input type="text" placeholder="Paste your link in bio" inputmode="url" enterkeyhint="go" aria-label="Public link page" autocapitalize="off" spellcheck="false"><button class="primary">Import my page ${icon('arrow')}</button></form>
+        <button class="from-blank">Or start from scratch</button>
       </section>
-      <footer>${logo}<button id="to-top">Back to top ${icon('up')}</button></footer>
+      <footer>${logo}<span>The link in bio built for AI search.</span><button id="to-top">Back to top ${icon('up')}</button></footer>
     </div>`)
   $('bottom-form').onsubmit=e=>{
     e.preventDefault()

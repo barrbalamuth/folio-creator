@@ -375,7 +375,7 @@
   color: var(--muted);
   letter-spacing: -.01em;
 }
-.sources span { margin-right: 4px; }
+.sources > span { margin-right: 4px; }
 .landing .sources button {
   min-height: 30px;
   padding: 0 11px;
@@ -419,7 +419,7 @@
 }
 @media (max-width: 700px) {
   .sources { font-size: 12.5px; gap: 5px; margin-top: 12px; }
-  .sources span { flex-basis: 100%; margin: 0 0 2px; text-align: center; }
+  .sources > span { flex-basis: 100%; margin: 0 0 2px; text-align: center; }
   .landing .sources button { min-height: 32px; padding: 0 9px; }
 }
 .intro h1 { font-size: clamp(54px, min(6.1vw, 9svh), 102px); }
@@ -447,3 +447,8 @@
 @media (max-width: 700px) {
   .intro h1 { font-size: min(9vw, 52px); }
 }
+.landing .sources button { display: inline-flex; align-items: center; gap: 6px; padding-left: 8px; }
+.landing .sources button:last-child { padding-left: 11px; }
+.src-logo { width: 15px; height: 15px; flex: none; }
+.src-mono { display: inline-grid; place-items: center; border-radius: 4px; background: #131314; color: #fff; font-size: 10px; font-weight: 500; line-height: 1; }
+@media (max-width: 700px) { .src-logo { width: 14px; height: 14px; } }
